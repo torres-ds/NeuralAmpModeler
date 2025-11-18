@@ -43,7 +43,6 @@ def _apply_extensions():
 
     # DRY: Make sure this matches the test!
     home_path = os.environ["HOMEPATH"] if os.name == "nt" else os.environ["HOME"]
-    #home_path = "/Users/alemusic/Library/Mobile Documents/com~apple~CloudDocs/Personal/Música/neural_amp_modeler/nam"
     extensions_path = os.path.join(home_path, ".neural-amp-modeler", "extensions")
     if not os.path.exists(extensions_path):
         return
@@ -123,17 +122,17 @@ def nam_full():
         "data_config_path": "nam_full_configs/data/data.json",
         "model_config_path": "nam_full_configs/models/model.json",
         "learning_config_path": "nam_full_configs/learning/learning.json",
-        "outdir": "nam_full_output",
-        "no_show": True,
-        "no_plots": True
+        "outdir": "projects",
+        "project_name": "beta_v_rock_midbump",
+        #"no_plots": ''"--no-show", action="store_true", help="Don't show plots"'',
+        #"no_show": """--no-plots", action="store_true", help="Don't create the plots at all""",
     }
 
-    
-
     def ensure_outdir(outdir: str) -> _Path:
-        outdir = _Path(args["outdir"], _timestamp())
-        outdir.mkdir(parents=True, exist_ok=False)
-        return outdir
+            outdir = _Path(outdir, _timestamp()+"_"+args["project_name"])
+            outdir.mkdir(parents=True, exist_ok=False)
+            return outdir
+
 
     outdir = ensure_outdir(args["outdir"])
     # Read
@@ -148,6 +147,6 @@ def nam_full():
         model_config,
         learning_config,
         outdir,
-        #args["no_show"],
-        #make_plots=not args["no_plots"],
+        #args.no_show,
+        #make_plots=not args.no_plots,
     )
